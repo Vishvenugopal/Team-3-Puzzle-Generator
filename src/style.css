@@ -1,0 +1,315 @@
+:root {
+  --box-green: #72c826;
+  --box-green-dark: #58a617;
+  --box-green-light: #88da38;
+  --ink: #191b1f;
+  --yellow: #ffd028;
+  --pink: #f3428e;
+  --blue: #1e8ae8;
+  --white: #ffffff;
+  --card-bg: #fcfcf7;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  height: 100%;
+  font-family: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  color: var(--ink);
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  background-color: var(--box-green);
+  background-image:
+    radial-gradient(circle at 50% 35%, rgba(255, 255, 255, 0.18), transparent 62%),
+    repeating-linear-gradient(
+      -45deg,
+      rgba(255, 255, 255, 0.06) 0px,
+      rgba(255, 255, 255, 0.06) 18px,
+      transparent 18px,
+      transparent 36px
+    );
+}
+
+.box-shell {
+  min-height: 100dvh;
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 16px 18px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+/* Header matching TEAM3 Green box cover typography */
+.cover-header {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.brand-lockup {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.team3-wordmark {
+  margin: 0;
+  font-family: 'Fredoka', 'Space Grotesk', sans-serif;
+  font-size: clamp(1.8rem, 4.5vw, 2.35rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  color: var(--white);
+  -webkit-text-stroke: 2.5px var(--ink);
+  paint-order: stroke fill;
+  text-shadow: 0 3px 0 var(--ink);
+}
+
+.wordmark-three {
+  color: var(--yellow);
+}
+
+.mode-badge {
+  background: var(--pink);
+  color: var(--white);
+  font-family: 'Fredoka', 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 0.95rem;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 2.5px solid var(--ink);
+  box-shadow: 0 3px 0 var(--ink);
+}
+
+/* Difficulty pills */
+.diff-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(25, 27, 31, 0.14);
+  padding: 4px;
+  border-radius: 14px;
+  border: 2.5px solid var(--ink);
+}
+
+.diff-pill {
+  border: 2px solid transparent;
+  background: transparent;
+  color: var(--white);
+  font-family: 'Fredoka', 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 0.95rem;
+  padding: 6px 11px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: transform 0.1s ease, background-color 0.12s ease;
+  text-shadow: 0 1.5px 0 rgba(25, 27, 31, 0.55);
+}
+
+.diff-pill:hover {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.diff-pill.active {
+  background: var(--yellow);
+  color: var(--ink);
+  border-color: var(--ink);
+  text-shadow: none;
+  box-shadow: 0 2px 0 var(--ink);
+}
+
+/* Stage & Blueprint Card */
+.stage {
+  width: 100%;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+}
+
+.blueprint-card-shell {
+  width: min(100%, 440px);
+  aspect-ratio: 1 / 1;
+  perspective: 1100px;
+  cursor: pointer;
+  outline: none;
+}
+
+.blueprint-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.blueprint-card-shell.is-flipped .blueprint-card-inner {
+  transform: rotateY(180deg);
+}
+
+.blueprint-card-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  border-radius: 26px;
+  border: 4px solid var(--ink);
+  box-shadow: 0 8px 0 var(--ink);
+  overflow: hidden;
+}
+
+.blueprint-card-front {
+  background: var(--card-bg);
+  display: flex;
+  flex-direction: column;
+  padding: 12px 14px 10px;
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 4px;
+  z-index: 2;
+}
+
+.card-stars {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.blueprint-svg {
+  width: 100%;
+  height: 100%;
+  flex: 1;
+  display: block;
+}
+
+/* Card Back */
+.blueprint-card-back {
+  transform: rotateY(180deg);
+  background: var(--box-green-dark);
+  padding: 18px;
+  display: flex;
+}
+
+.card-back-frame {
+  flex: 1;
+  border-radius: 16px;
+  border: 3.5px dashed rgba(255, 255, 255, 0.65);
+  background: var(--box-green);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+}
+
+.card-back-logo {
+  font-family: 'Fredoka', 'Space Grotesk', sans-serif;
+  font-size: 3rem;
+  font-weight: 700;
+  color: var(--white);
+  -webkit-text-stroke: 3px var(--ink);
+  paint-order: stroke fill;
+  text-shadow: 0 4px 0 var(--ink);
+  line-height: 1;
+}
+
+.card-back-logo span {
+  color: var(--yellow);
+}
+
+.card-back-hint {
+  font-family: 'Fredoka', 'Space Grotesk', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--ink);
+  background: var(--white);
+  padding: 5px 14px;
+  border-radius: 999px;
+  border: 2.5px solid var(--ink);
+}
+
+/* Bottom Action Row */
+.action-bar {
+  width: min(100%, 440px);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.btn-comic {
+  font-family: 'Fredoka', 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 1.08rem;
+  border: 3.5px solid var(--ink);
+  border-radius: 16px;
+  padding: 12px 18px;
+  cursor: pointer;
+  box-shadow: 0 5px 0 var(--ink);
+  transition: transform 0.08s ease, box-shadow 0.08s ease, opacity 0.15s ease;
+}
+
+.btn-comic:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 var(--ink);
+}
+
+.btn-comic:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  flex: 1;
+  background: var(--yellow);
+  color: var(--ink);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: #ffd94a;
+}
+
+.btn-secondary {
+  background: var(--white);
+  color: var(--ink);
+  min-width: 60px;
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background: #f5f5ee;
+}
+
+@media (max-width: 440px) {
+  .box-shell {
+    padding: 12px 14px 16px;
+  }
+
+  .cover-header {
+    justify-content: center;
+  }
+
+  .btn-comic {
+    padding: 11px 14px;
+    font-size: 1rem;
+  }
+}
